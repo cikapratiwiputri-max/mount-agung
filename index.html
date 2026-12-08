@@ -1,0 +1,1037 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOUNT AGUNG | Sunrise Hiking Experience Bali</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f1;
+            color: #263b32;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #142f28;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        header h1 {
+            letter-spacing: 3px;
+            font-size: 23px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #c5ad83;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 620px;
+            background:
+                linear-gradient(
+                    rgba(10, 25, 20, 0.45),
+                    rgba(10, 25, 20, 0.65)
+                ),
+                url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b")
+                center/cover;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 30px;
+        }
+
+        .hero h2 {
+            font-size: clamp(36px, 6vw, 65px);
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+        }
+
+        .hero a {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 16px 32px;
+            background: #b49a6a;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .hero a:hover {
+            background: #92794e;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL TITLES */
+
+        .about h2,
+        .gallery h2,
+        .prices h2,
+        .booking h2 {
+            color: #183b32;
+            font-size: 30px;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 90px 10%;
+            text-align: center;
+        }
+
+        .about p {
+            line-height: 2;
+            max-width: 760px;
+            margin: auto;
+            color: #59665e;
+            font-size: 16px;
+        }
+
+        /* SUNRISE EXPERIENCE */
+
+        .sunrise {
+            padding: 100px 8%;
+            background:
+                linear-gradient(
+                    rgba(15, 35, 28, 0.82),
+                    rgba(15, 35, 28, 0.88)
+                ),
+                url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e")
+                center/cover;
+
+            color: white;
+            text-align: center;
+        }
+
+        .sunrise-content {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .sunrise-label {
+            color: #d1b47c;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .sunrise h2 {
+            font-size: clamp(30px, 5vw, 45px);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .sunrise-content > p:not(.sunrise-label) {
+            line-height: 1.9;
+            color: #e0e5df;
+        }
+
+        .sunrise-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 45px 0;
+        }
+
+        .sunrise-details h3 {
+            color: #d1b47c;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .sunrise-details p {
+            font-size: 13px;
+        }
+
+        .breakfast {
+            border-top: 1px solid rgba(255,255,255,0.25);
+            padding-top: 30px;
+            margin-top: 20px;
+        }
+
+        .breakfast h3 {
+            color: #d1b47c;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+        }
+
+        .breakfast p {
+            line-height: 1.8;
+            color: #e0e5df;
+            font-size: 14px;
+        }
+
+        .sunrise a {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 16px 30px;
+            background: #b49a6a;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .sunrise a:hover {
+            background: #92794e;
+        }
+
+        /* GALLERY */
+
+        .gallery {
+            padding: 80px 8%;
+            text-align: center;
+        }
+
+        .gallery > p,
+        .prices > p,
+        .booking > p {
+            margin-bottom: 35px;
+            line-height: 1.8;
+            color: #68736b;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.4s;
+        }
+
+        .gallery-grid img:hover {
+            transform: scale(1.025);
+        }
+
+        .photo-credit {
+            font-size: 12px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .photo-credit a {
+            color: #28634f;
+        }
+
+        /* PRICES */
+
+        .prices {
+            padding: 90px 8%;
+            text-align: center;
+            background: #edf1e9;
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .price-card {
+            background: white;
+            padding: 42px 22px;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .price-card h3 {
+            margin-bottom: 20px;
+            color: #183b32;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+
+        .price-card h4 {
+            font-size: 25px;
+            color: #a18451;
+            margin-bottom: 12px;
+        }
+
+        .price-card p {
+            font-size: 14px;
+            color: #777;
+            line-height: 1.7;
+        }
+
+        .price-note-section {
+            margin-top: 30px;
+            font-size: 13px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* BOOKING */
+
+        .booking {
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        .booking-form {
+            background: white;
+            max-width: 570px;
+            margin: auto;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.08);
+            text-align: left;
+        }
+
+        .booking-form label {
+            display: block;
+            margin: 20px 0 9px;
+            font-weight: bold;
+            font-size: 13px;
+            color: #294538;
+        }
+
+        .booking-form input,
+        .booking-form select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #d7ddd7;
+            border-radius: 5px;
+            font-size: 15px;
+            background: #fcfcfa;
+        }
+
+        .booking-form input:focus,
+        .booking-form select:focus {
+            outline: 2px solid #a18451;
+        }
+
+        .price-summary {
+            background: #edf3ed;
+            padding: 25px;
+            margin-top: 28px;
+            border-radius: 7px;
+            line-height: 2;
+        }
+
+        .price-summary h3 {
+            color: #183b32;
+            margin-bottom: 10px;
+        }
+
+        .total-price {
+            font-size: 25px;
+            font-weight: bold;
+            color: #a18451;
+        }
+
+        .price-note {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 8px;
+        }
+
+        .booking-form button {
+            width: 100%;
+            padding: 17px;
+            margin-top: 25px;
+            background: #183b32;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .booking-form button:hover {
+            background: #a18451;
+        }
+
+        .note {
+            font-size: 12px;
+            color: #777;
+            margin-top: 15px;
+            line-height: 1.7;
+        }
+
+        /* CUSTOMER REVIEWS */
+
+        .reviews-section {
+            padding: 80px 8%;
+            background: #f5f1e8;
+            color: #263b30;
+            text-align: center;
+        }
+
+        .reviews-section h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .reviews-subtitle {
+            margin-bottom: 35px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .review-empty-state {
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border: 1px solid #e4dfd3;
+            border-radius: 8px;
+            color: #68736b;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #142f28;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            line-height: 2;
+        }
+
+        footer h3 {
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 470px;
+            }
+
+            .hero h2 {
+                font-size: 35px;
+            }
+
+            .sunrise-details {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .gallery-grid,
+            .price-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid img {
+                height: 250px;
+            }
+
+            .booking-form {
+                padding: 25px;
+            }
+
+            .reviews-section {
+                padding: 55px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>MOUNT AGUNG</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#prices">Prices</a>
+            <a href="#booking">Booking</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+        <h2>EXPLORE MOUNT AGUNG</h2>
+        <p>Discover the Beauty of Bali's Highest Mountain</p>
+
+        <a href="#booking">BOOK YOUR ADVENTURE</a>
+    </section>
+
+    <!-- ABOUT -->
+
+    <section class="about" id="about">
+        <h2>WELCOME TO MOUNT AGUNG</h2>
+
+        <p>
+            Mount Agung is the highest mountain in Bali,
+            offering breathtaking natural beauty and
+            unforgettable hiking experiences.
+
+            Begin your journey in the early morning
+            and discover the beauty of Bali from above
+            with our private driver and mountain guide services.
+        </p>
+    </section>
+
+    <!-- SUNRISE EXPERIENCE -->
+
+    <section class="sunrise" id="experience">
+
+        <div class="sunrise-content">
+
+            <p class="sunrise-label">
+                THE ULTIMATE BALI ADVENTURE
+            </p>
+
+            <h2>EXPERIENCE THE MAGIC OF SUNRISE</h2>
+
+            <p>
+                Begin your Mount Agung adventure at 1:00 AM
+                and experience the breathtaking sunrise
+                from Bali's highest mountain.
+            </p>
+
+            <div class="sunrise-details">
+
+                <div>
+                    <h3>01:00 AM</h3>
+                    <p>Hiking Start</p>
+                </div>
+
+                <div>
+                    <h3>SUNRISE</h3>
+                    <p>Summit Experience</p>
+                </div>
+
+                <div>
+                    <h3>MOUNT AGUNG</h3>
+                    <p>Bali's Highest Mountain</p>
+                </div>
+
+            </div>
+
+            <div class="breakfast">
+                <h3>BREAKFAST INCLUDED</h3>
+
+                <p>
+                    Enjoy a simple breakfast during your
+                    Mount Agung adventure.
+                </p>
+
+                <p>
+                    Boiled Eggs · Fresh Bananas · Coffee or Tea
+                </p>
+            </div>
+
+            <a href="#booking">BOOK YOUR SUNRISE HIKE</a>
+
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+
+    <section class="gallery" id="gallery">
+
+        <h2>EXPLORE THE BEAUTY</h2>
+
+        <p>
+            Discover the breathtaking landscapes
+            of Mount Agung, Bali.
+        </p>
+
+        <div class="gallery-grid">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/MountAgung.jpg?width=1200"
+                alt="Mount Agung">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Gunung_Agung_Sunrise_Descension.jpg?width=1200"
+                alt="Mount Agung sunrise">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Gunung_Agung_1.jpg?width=1200"
+                alt="Mount Agung landscape">
+
+            <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Summit_Mt._Agung.jpg?width=1200"
+                alt="Mount Agung summit">
+
+        </div>
+
+        <div class="photo-credit">
+            Photo credits:
+            <a href="https://commons.wikimedia.org/wiki/File:MountAgung.jpg" target="_blank">Mount Agung</a> |
+            <a href="https://commons.wikimedia.org/wiki/File:Gunung_Agung_Sunrise_Descension.jpg" target="_blank">Sunrise</a> |
+            <a href="https://commons.wikimedia.org/wiki/File:Gunung_Agung_1.jpg" target="_blank">Landscape</a> |
+            <a href="https://commons.wikimedia.org/wiki/File:Summit_Mt._Agung.jpg" target="_blank">Summit</a>
+        </div>
+
+    </section>
+
+    <!-- PRICES -->
+
+    <section class="prices" id="prices">
+
+        <h2>OUR SERVICES & PRICES</h2>
+
+        <p>
+            Choose the best service for your Mount Agung adventure.
+            All prices are in Indonesian Rupiah (IDR).
+        </p>
+
+        <div class="price-grid">
+
+            <div class="price-card">
+                <h3>PRIVATE DRIVER</h3>
+                <h4>Rp 700,000</h4>
+                <p>Per Booking</p>
+            </div>
+
+            <div class="price-card">
+                <h3>MOUNTAIN GUIDE</h3>
+                <h4>From Rp 900,000</h4>
+                <p>Per Guide</p>
+            </div>
+
+            <div class="price-card">
+                <h3>DRIVER + GUIDE</h3>
+                <h4>From Rp 1,600,000</h4>
+                <p>Driver and one guide</p>
+            </div>
+
+        </div>
+
+        <p class="price-note-section">
+            Guide arrangements for each group size will be confirmed individually.
+            Final prices and availability will be confirmed via WhatsApp.
+        </p>
+
+    </section>
+
+    <!-- BOOKING -->
+
+    <section class="booking" id="booking">
+
+        <h2>BOOK YOUR ADVENTURE</h2>
+
+        <p>
+            Complete the booking form below.
+            We will contact you through WhatsApp.
+        </p>
+
+        <form class="booking-form" onsubmit="sendWhatsApp(event)">
+
+            <label for="nama">Full Name</label>
+            <input
+                type="text"
+                id="nama"
+                placeholder="Enter your full name"
+                required>
+
+            <label for="layanan">Select Service</label>
+
+            <select
+                id="layanan"
+                required
+                onchange="calculatePrice()">
+
+                <option value="">Choose a service</option>
+                <option value="driver">Private Driver</option>
+                <option value="guide">Mountain Guide</option>
+                <option value="package">Driver + Mountain Guide</option>
+
+            </select>
+
+            <label for="tanggal">Hiking Date</label>
+            <input
+                type="date"
+                id="tanggal"
+                required>
+
+            <label for="jumlah">Number of Guests</label>
+            <input
+                type="number"
+                id="jumlah"
+                min="1"
+                value="1"
+                required
+                oninput="calculatePrice()">
+
+            <label for="lokasi">Pick-up Location (Google Maps Link)</label>
+            <input
+                type="url"
+                id="lokasi"
+                placeholder="Paste your Google Maps link here"
+                required>
+
+            <!-- PRICE SUMMARY -->
+
+            <div class="price-summary">
+
+                <h3>BOOKING SUMMARY</h3>
+
+                <p id="guideInfo">
+                    Guide required: Not selected
+                </p>
+
+                <p>Estimated Total Price:</p>
+
+                <p class="total-price" id="totalHarga">
+                    Please select a service
+                </p>
+
+                <p class="price-note" id="priceNote">
+                    Final price will be confirmed via WhatsApp.
+                </p>
+
+            </div>
+
+            <button type="submit">
+                BOOK VIA WHATSAPP
+            </button>
+
+            <p class="note">
+                Your booking request will be sent directly
+                to our WhatsApp for confirmation.
+            </p>
+
+        </form>
+    </section>
+
+    <!-- CUSTOMER REVIEWS -->
+
+    <section class="reviews-section" id="reviews">
+
+        <h2>GUEST REVIEWS</h2>
+
+        <p class="reviews-subtitle">
+            Real experiences from guests who have explored Mount Agung with us.
+        </p>
+
+        <div class="review-empty-state">
+            <p>
+                Guest reviews are coming soon.
+                We look forward to sharing our guests' experiences here.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- FOOTER / CONTACT -->
+
+    <footer id="contact">
+
+        <h3>MOUNT AGUNG</h3>
+
+        <p>Explore the Beauty of Bali</p>
+
+        <p>
+            © 2026 MOUNT AGUNG. All Rights Reserved.
+        </p>
+
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // WHATSAPP NUMBER
+
+        const whatsappNumber = "6281215646535";
+
+
+        // SERVICE PRICES
+
+        const DRIVER_PRICE = 700000;
+        const GUIDE_PRICE = 900000;
+
+
+        // PRICE CALCULATOR
+
+        function calculatePrice() {
+
+            const service =
+                document.getElementById("layanan").value;
+
+            const guests = Math.max(
+                1,
+                Number(document.getElementById("jumlah").value) || 1
+            );
+
+            let total = 0;
+
+            let note =
+                "Final price will be confirmed via WhatsApp.";
+
+            if (!service) {
+
+                document.getElementById("totalHarga").textContent =
+                    "Please select a service";
+
+                document.getElementById("guideInfo").textContent =
+                    "Guide required: Not selected";
+
+                document.getElementById("priceNote").textContent =
+                    note;
+
+                return;
+            }
+
+            if (service === "driver") {
+
+                total = DRIVER_PRICE;
+                note = "Fixed price per booking.";
+
+                document.getElementById("guideInfo").textContent =
+                    "Guide required: No";
+
+                document.getElementById("totalHarga").textContent =
+                    "Rp " + total.toLocaleString("id-ID");
+
+            } else {
+
+                total = GUIDE_PRICE;
+
+                if (service === "package") {
+                    total += DRIVER_PRICE;
+                }
+
+                note =
+                    "Starting estimate for one guide. Final guide arrangement and price will be confirmed via WhatsApp.";
+
+                document.getElementById("guideInfo").textContent =
+                    "Guide arrangement: To be confirmed based on your group";
+
+                document.getElementById("totalHarga").textContent =
+                    "From Rp " + total.toLocaleString("id-ID");
+
+            }
+
+            document.getElementById("priceNote").textContent =
+                note;
+
+        }
+
+
+        // WHATSAPP BOOKING
+
+        function sendWhatsApp(event) {
+
+            event.preventDefault();
+
+            const nama =
+                document.getElementById("nama").value.trim();
+
+            const serviceElement =
+                document.getElementById("layanan");
+
+            const layanan =
+                serviceElement.options[
+                    serviceElement.selectedIndex
+                ].text;
+
+            const service =
+                serviceElement.value;
+
+            const tanggal =
+                document.getElementById("tanggal").value;
+
+            const guests =
+                Number(document.getElementById("jumlah").value);
+
+            const lokasi =
+                document.getElementById("lokasi").value.trim();
+
+
+            // CHECK LOCATION LINK
+
+            let mapsURL;
+
+            try {
+
+                mapsURL = new URL(lokasi);
+
+            } catch (error) {
+
+                alert("Please enter a valid Google Maps link.");
+
+                return;
+
+            }
+
+            if (
+                mapsURL.protocol !== "https:" &&
+                mapsURL.protocol !== "http:"
+            ) {
+
+                alert("Please enter a valid Google Maps link.");
+
+                return;
+
+            }
+
+
+            // PRICE CALCULATION
+
+            let total = 0;
+            let priceMessage = "";
+            let guideArrangement = "Not required";
+
+            if (service === "driver") {
+
+                total = DRIVER_PRICE;
+                priceMessage = "Rp " + total.toLocaleString("id-ID");
+
+            } else {
+
+                total = GUIDE_PRICE;
+                guideArrangement = "To be confirmed based on group size";
+
+                if (service === "package") {
+                    total += DRIVER_PRICE;
+                }
+
+                priceMessage =
+                    "Starting estimate: Rp " + total.toLocaleString("id-ID") +
+                    " (final price to be confirmed)";
+
+            }
+
+
+            // WHATSAPP MESSAGE
+
+            const message =
+
+                "Hello MOUNT AGUNG! I would like to make a booking.\n\n" +
+
+                "Full Name: " + nama + "\n" +
+
+                "Service: " + layanan + "\n" +
+
+                "Hiking Date: " + tanggal + "\n" +
+
+                "Hiking Start: 01:00 AM\n" +
+
+                "Number of Guests: " + guests + "\n" +
+
+                "Guide Arrangement: " + guideArrangement + "\n\n" +
+
+                "Breakfast: Boiled eggs, fresh bananas, coffee or tea\n\n" +
+
+                "Pick-up Location (Google Maps):\n" +
+
+                lokasi + "\n\n" +
+
+                "Estimated Price: " + priceMessage + "\n\n" +
+
+                "Please confirm availability and final price.\n\n" +
+
+                "Thank you!";
+
+
+            // OPEN WHATSAPP
+
+            const url =
+
+                "https://wa.me/" +
+                whatsappNumber +
+                "?text=" +
+                encodeURIComponent(message);
+
+
+            window.open(url, "_blank");
+
+        }
+
+
+        // INITIAL CALCULATION
+
+        calculatePrice();
+
+    </script>
+
+</body>
+</html>
